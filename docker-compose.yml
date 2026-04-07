@@ -1,0 +1,43 @@
+services:
+  war-simulator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: war-simulator:latest
+    container_name: war-simulator
+    ports:
+      - "8081:8081"
+    environment:
+      - DISPLAY=${DISPLAY:-host.docker.internal:0}
+      - PYTHONUNBUFFERED=1
+    volumes:
+      # X11 socket for GUI display (Linux)
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      # 报告输出目录
+      - ./reports:/app/reports
+    restart: unless-stopped
+
+# ============================================================
+# 使用说明：
+# ============================================================
+#
+# 【Linux】
+#   xhost +local:docker
+#   docker-compose up --build -d
+#
+# 【Mac (M1/M2/M3/Intel)】
+#   1. brew install --cask xquartz
+#   2. open -a XQuartz
+#   3. XQuartz -> 偏好设置 -> 安全性 -> 勾选"允许从网络客户端连接"
+#   4. 重启 XQuartz
+#   5. xhost +localhost
+#   6. export DISPLAY=host.docker.internal:0
+#   7. docker-compose up --build -d
+#
+# 【Windows】
+#   建议直接本地运行: python run.py
+#
+# 【通用命令】
+#   查看日志: docker-compose logs -f
+#   停止服务: docker-compose down
+# ============================================================
